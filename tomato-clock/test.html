@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>番茄钟测试版</title>
+    <style>
+        body { text-align: center; margin-top: 50px; }
+        .timer { font-size: 80px; font-weight: bold; margin: 20px; }
+        button { font-size: 20px; margin: 5px; padding: 10px 20px; }
+    </style>
+</head>
+<body>
+
+<h1>🍅 番茄钟</h1>
+<div class="timer" id="timerDisplay">25:00</div>
+<button id="startBtn">开始</button>
+<button id="pauseBtn">暂停</button>
+<button id="resetBtn">重置</button>
+
+<script>
+    // 获取元素
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // 状态变量
+    let totalSeconds = 25 * 60;  // 1500秒
+    let timerInterval = null;
+
+    // 更新时间显示
+    function updateDisplay() {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // 开始倒计时
+    function startTimer() {
+        if (timerInterval !== null) return; // 防止多个定时器
+        timerInterval = setInterval(() => {
+            if (totalSeconds <= 0) {
+                // 时间到
+                clearInterval(timerInterval);
+                timerInterval = null;
+                alert('时间到！');
+                return;
+            }
+            totalSeconds--;
+            updateDisplay();
+        }, 1000);
+    }
+
+    // 暂停
+    function pauseTimer() {
+        if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    // 重置
+    function resetTimer() {
+        if (timerInterval !== null) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        totalSeconds = 25 * 60;
+        updateDisplay();
+    }
+
+    // 绑定按钮事件
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+
+    // 初始化显示
+    updateDisplay();
+    console.log('初始化完成，请点击“开始”按钮');
+</script>
+
+</body>
+</html>

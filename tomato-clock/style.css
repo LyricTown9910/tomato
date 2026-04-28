@@ -1,0 +1,30 @@
+#timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 25vh;
+    color: tomato;
+    font: 1000 100px Arial, sans-serif;
+}
+h1 {
+    font-size: 150px;
+    text-align: center;
+    color: tomato;
+}
+   
+form {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 100px;              /* 加在这里 */
+}
+button {
+    font-size: 20px;        /* 文字变大 */
+    padding: 15px 30px;     /* 按钮撑大 */
+}
+button:hover {
+    background-color: tomato; /* 鼠标悬停时变色 */
+    color: white;            /* 鼠标悬停时文字变白 */
+    cursor: pointer;         /* 鼠标悬停时显示手型 */
+}
